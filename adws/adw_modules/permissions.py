@@ -46,11 +46,10 @@ class PermissionBreach(RuntimeError):
 
 
 def _git(args: list[str], cwd) -> str:
-    result = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True,
-                            encoding="utf-8", errors="surrogateescape")
+    result = subprocess.run(["git", *args], cwd=cwd, capture_output=True)
     if result.returncode != 0:
         raise PermissionBreach("Cannot fingerprint repository changes: Git command failed")
-    return result.stdout
+    return result.stdout.decode("utf-8", errors="surrogateescape")
 
 
 def _leaf_fingerprint(path: Path) -> str:
