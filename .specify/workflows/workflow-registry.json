@@ -8,14 +8,6 @@
       "source": "bundled",
       "installed_at": "2026-06-23T18:38:10.671512+00:00",
       "updated_at": "2026-06-23T18:38:10.671524+00:00"
-    },
-    "sol-luna-delivery": {
-      "name": "Role-Based Spec Kit Delivery",
-      "version": "1.1.0",
-      "description": "Prepare, approve, and run bounded role-based delivery after Spec Kit analysis",
-      "source": "/home/powerbox2/.local/share/ringer-workflows/workflows/sol-luna-delivery/workflow.yml",
-      "installed_at": "2026-09-18T16:52:33.065420+00:00",
-      "updated_at": "2026-09-18T16:52:33.065428+00:00"
     }
   }
 }

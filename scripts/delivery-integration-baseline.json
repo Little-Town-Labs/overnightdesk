@@ -1,0 +1,25 @@
+{
+  "source_base": "b134251b5130e5e53d48adac8b05e7a991b46ac8",
+  "core_files": {
+    ".specify/scripts/bash/setup-tasks.sh": "e8d050c63c5afb664a8b671b0b0155513fb9cab0567b335e16b9eb035482aad2",
+    ".specify/scripts/bash/common.sh": "7be3fdf0c81fa4607716bb17f1cf9b2441758f856d5e32965b59daccb49d6634",
+    ".specify/scripts/bash/setup-plan.sh": "de18f6b69272676578d3dc223de1e739d392c733dc7cf5aadfeb46b259c570d7",
+    ".specify/scripts/bash/check-prerequisites.sh": "9e494525d24a8a7d99ac012ff9ea8d640fcd3664f4dc2285ea5dad940c6ff797",
+    ".specify/scripts/bash/create-new-feature.sh": "9af6ea9129c8dc126d01be4b2605182f52fe28ae77cd833a1eb73f20e64b4476",
+    ".specify/templates/checklist-template.md": "709d8ab8384a3a49f5e0f64479f71553ef6d6f8bb4f00281b05f47837993b536",
+    ".specify/templates/spec-template.md": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e",
+    ".specify/templates/constitution-template.md": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3",
+    ".specify/templates/tasks-template.md": "fc29a233f6f5a27ca31f1aa46b596af6500c627441c6e62b2bc4a1d721525842",
+    ".specify/templates/plan-template.md": "cc7f7979cf8d8836ec26492785affd80791d3422a2b745062ec695be8c985ef7",
+    ".agents/skills/speckit-analyze/SKILL.md": "23d10a774acad3a26e5ab01041eb65a39e627aadee6e0e366d79713ad054fdf6",
+    ".agents/skills/speckit-checklist/SKILL.md": "2db3121cd5d97ca2c0902be413d39d9ec0d9323932a976330eefa208e72a483a",
+    ".agents/skills/speckit-clarify/SKILL.md": "a429d1af7bf00c65c6be2766a11c2571e9d18ede2b77ec4fd538db4d5ec242d1",
+    ".agents/skills/speckit-constitution/SKILL.md": "7310adee465ee6a439a689518e6c133ce851d808c7a6e64d66f659ad8b4bd56e",
+    ".agents/skills/speckit-implement/SKILL.md": "ee82ed3d6dce33bf40faa0e46ff57447fc15222c3ab725ba75c5c51bcc3d9441",
+    ".agents/skills/speckit-plan/SKILL.md": "1cd13274eb35a18d87e6f43bc69801910437ce9543286b13f87c4e3cbc33b9d8",
+    ".agents/skills/speckit-specify/SKILL.md": "d114ad48f6b7417709ae8bac2a852ff36e50ab351d00159e67ef9c6a4a948ba3",
+    ".agents/skills/speckit-tasks/SKILL.md": "67a1f28cd9ccffe2771521e3bd283e47178554842e017a2cdd77e22a51fefa39",
+    ".agents/skills/speckit-taskstoissues/SKILL.md": "32d8ee0f0482a7b2b9e6bee4dfd6947465754f2f82c404bfc7ef64f4a3b63bdd"
+  },
+  "note": "Preserved current core/custom templates; no upstream ownership manifest rewritten."
+}

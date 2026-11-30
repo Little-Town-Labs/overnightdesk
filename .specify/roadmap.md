@@ -36,7 +36,7 @@ Graph webhook subscriptions are the next separately gated feature (issue #165).
   task per action/commitment. Unknown projects route to a dedicated
   `meeting-triage` board. Recording MP4 is streamed, hashed, correlated, and
   discarded without media analysis. The feature is brownfield/system and
-  sensitive/production: Ringer is read-only, Sol owns all mutation and final
+  sensitive/production: delegated work is read-only, the accountable lead owns all mutation and final
   quality, and deployment is disabled-first. Channel bot installation,
   channel-meeting discovery, and Graph subscription/webhook lifecycle remain a
   separate follow-on.

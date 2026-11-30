@@ -1,0 +1,67 @@
+# Overlay roster for the Spec Kit planning workflow. The planner is named `speckit_planner` so a stamp over
+# upstream never replaces the prompt that upstream's own `planner` agent uses. Models are generated from configuration/model-roles.toml:
+# architect and delivery coordinator use astra, the implementation worker uses luna, the quality reviewer uses sol. Agent names avoid upstream's
+# `planner` and `reviewer`; `quality_reviewer` is also the policy's role name.
+defaults:
+  coding_agent: pi
+  model: openai-codex/gpt-6-astra
+  thinking: medium
+  harness_engineering: []
+  tools: [read, grep, find, ls, bash, write]
+  protected_files:
+    - adws/
+  data_dir: adws/adw_data
+
+observability:
+  db: adws/adw_data/sssf.db
+  poll_ms: 500
+
+agents:
+  - name: speckit_planner
+    model: openai-codex/gpt-6-astra
+    thinking: medium
+    purpose: Create the Spec Kit feature documents.
+    prompt_engineering:
+      system: adws/adw_data/prompt_engineering/speckit_planner/system.md
+      user: adws/adw_data/prompt_engineering/speckit_planner/user.md
+    writes:
+      - specs/
+      - .specify/feature.json
+    tools: [read, grep, find, ls, bash, write, edit]
+
+  - name: analyzer
+    model: openai-codex/gpt-6-astra
+    thinking: medium
+    purpose: Independent read-only analysis of spec, plan and tasks.
+    prompt_engineering:
+      system: adws/adw_data/prompt_engineering/analyzer/system.md
+      user: adws/adw_data/prompt_engineering/analyzer/user.md
+    writes: []
+
+  - name: classifier
+    model: openai-codex/gpt-6-astra
+    thinking: medium
+    purpose: Propose classification, task surfaces and graph evidence for the engineer to confirm.
+    prompt_engineering:
+      system: adws/adw_data/prompt_engineering/classifier/system.md
+      user: adws/adw_data/prompt_engineering/classifier/user.md
+    writes: []
+
+  - name: quality_reviewer
+    model: openai-codex/gpt-6.1-sol
+    thinking: medium
+    purpose: Independent read-only quality review of the integrated change.
+    prompt_engineering:
+      system: adws/adw_data/prompt_engineering/quality_reviewer/system.md
+      user: adws/adw_data/prompt_engineering/quality_reviewer/user.md
+    writes: []
+
+  - name: implementation_worker
+    model: openai-codex/gpt-6-luna
+    thinking: xhigh
+    purpose: Implement one bounded wave under explicit path ownership. `writes` is set at run time from the confirmed task surfaces and must never be None.
+    prompt_engineering:
+      system: adws/adw_data/prompt_engineering/implementation_worker/system.md
+      user: adws/adw_data/prompt_engineering/implementation_worker/user.md
+    writes: []
+    tools: [read, grep, find, ls, bash, edit, write]
