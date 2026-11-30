@@ -69,11 +69,11 @@ not as a replacement for Spec Kit artifacts.
   docs, diagnostics, reading, and review.
 - Production, Aegis, identity, secrets, payments, outreach, customer/prospect
   data, agent authority, runtime lifecycle, and deployment work permits
-  read-only Ringer analysis only.
+  read-only delegated analysis only.
 - Brownfield feature/system planning uses the canonical codebase graph and
   targeted source verification. Do not treat transient worktree indexes as the
   canonical repository.
-- After `analyze`, use the installed `ringer-delivery` extension. Workers receive
+- After `analyze`, use the project-owned SSSF factory described in `docs/spec-kit-sssf-delivery.md`. Workers receive
   dependency-ready task IDs, disjoint owned paths, non-goals, and executable
   checks; they never commit, push, edit `.git`, widen scope, or update canonical
   task status.
@@ -84,3 +84,9 @@ For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan:
 `specs/042-buzz-private-pilot/plan.md`
 <!-- SPECKIT END -->
+
+## Project-owned delivery factory
+
+For delivery setup, classification, verification and factory updates, read
+[Spec Kit and SSSF delivery](docs/spec-kit-sssf-delivery.md). Preserve all stricter
+project rules above; the factory does not authorize live/provider/production actions.

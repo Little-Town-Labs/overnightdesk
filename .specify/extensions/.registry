@@ -25,21 +25,6 @@
       },
       "registered_skills": [],
       "installed_at": "2026-06-23T18:38:10.657976+00:00"
-    },
-    "ringer-delivery": {
-      "version": "1.1.0",
-      "source": "local",
-      "manifest_hash": "sha256:da1cf9868b33342ada4cbd8a63545425e5e9a3d1de4a2aa457c5c6e8c76b773b",
-      "enabled": true,
-      "priority": 10,
-      "registered_commands": {
-        "codex": [
-          "speckit.ringer-delivery.prepare",
-          "speckit.ringer-delivery.run"
-        ]
-      },
-      "registered_skills": [],
-      "installed_at": "2026-09-18T17:45:03.417392+00:00"
     }
   }
 }

@@ -1,0 +1,4 @@
+adw_data/sessions/
+adw_data/*.db*
+__pycache__/
+*.pyc
