@@ -48,6 +48,12 @@ class SharedBreach(RuntimeError):
 @dataclass
 class Snapshot:
     git_dir: Path
+    root: Path
+    git_entry: object
+    git_identity: tuple[int, int]
+    checkout_git_dir: Path
+    checkout_identity: tuple[int, int]
+    checkout_control: dict[str, object]
     control: dict[str, bytes] = field(default_factory=dict)
     refs: dict[str, str] = field(default_factory=dict)
     head: str = ""
@@ -177,12 +183,39 @@ def _hidden(root: Path) -> dict[str, str]:
 
 
 def take(main_root: Path) -> Snapshot:
-    root = Path(main_root)
+    root = Path(main_root).resolve()
+    if (root / ".git").is_symlink():
+        raise SharedBreach("originating .git must not be a symlink")
     git_dir = _find_git_dir(root)
+    result = _git(root, "rev-parse", "--absolute-git-dir")
+    if result.returncode != 0:
+        raise SharedBreach("cannot find the originating checkout's Git directory")
+    checkout = Path(result.stdout.strip()).resolve()
+    identity, checkout_identity = _directory_identity(git_dir), _directory_identity(checkout)
+    if identity is None or checkout_identity is None:
+        raise SharedBreach("originating git directory is unsafe")
     refs, head = _refs(root)
     dirty, index = _dirty(root)
-    return Snapshot(git_dir=git_dir, control=_control(git_dir), refs=refs, head=head, dirty=dirty, index=index,
+    return Snapshot(git_dir=git_dir, root=root, git_entry=_entry(root / ".git"), git_identity=identity,
+                    checkout_git_dir=checkout, checkout_identity=checkout_identity,
+                    checkout_control=_checkout_control(checkout) if checkout != git_dir else {},
+                    control=_control(git_dir), refs=refs, head=head, dirty=dirty, index=index,
                     flags=_flags(root), hidden=_hidden(root), admin=_admin(git_dir))
+
+
+def _directory_identity(path: Path) -> tuple[int, int] | None:
+    """Reject replaced or symlinked administrative paths before touching control files."""
+    if any(p.is_symlink() for p in (path, *path.parents)):
+        return None
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return None
+    return (info.st_dev, info.st_ino) if stat.S_ISDIR(info.st_mode) else None
+
+
+def _checkout_control(path: Path) -> dict[str, object]:
+    return {**_control(path), "gitdir": _entry(path / "gitdir")}
 
 
 def _inside(git_dir: Path, path: Path) -> bool:
@@ -228,12 +261,20 @@ def _restore_control(before: Snapshot) -> tuple[list[str], bool]:
 
 def enforce(main_root: Path, before: Snapshot) -> list[str]:
     """Restore the `.git` control files and report every change. Empty means nothing changed."""
-    root = Path(main_root)
+    root = Path(main_root).resolve()
+    if (root != before.root or _entry(root / ".git") != before.git_entry or
+            _directory_identity(before.git_dir) != before.git_identity or
+            _directory_identity(before.checkout_git_dir) != before.checkout_identity):
+        return ["the originating git directory or gitfile changed; no control restoration or Git command was run"]
+    if before.checkout_git_dir != before.git_dir and _checkout_control(before.checkout_git_dir) != before.checkout_control:
+        return ["the originating worktree's Git routing/control files changed; no restoration or Git command was run"]
     problems, complete = _restore_control(before)   # first, so git works again if an agent broke its configuration
-    if not complete or (root / ".git").is_symlink() or not (root / ".git").is_dir():
+    if not complete:
         return problems + ["the git directory is not the one found at the start or could not be restored, so no git "
                            "command was run and nothing else could be verified"]
     try:
+        if _find_git_dir(root) != before.git_dir:
+            return problems + ["the common git directory differs from the original snapshot"]
         refs, head = _refs(root)
         dirty, index = _dirty(root)
         flags, hidden = _flags(root), _hidden(root)

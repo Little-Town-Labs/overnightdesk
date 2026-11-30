@@ -38,18 +38,6 @@ def install() -> None:
     if getattr(agents, "_usage_hooks_installed", False):
         return
     original_execute, original_run = agents.execute, agent_pi.run
-    original_window = agent_pi.context_window
-
-    def context_window(provider: str, model_id: str) -> int:
-        """Upstream reads ~/.pi/agent/models.json unconditionally, but only machines with custom models have one."""
-        try:
-            return original_window(provider, model_id)
-        except FileNotFoundError:
-            for listed_provider, listed_model, window in agent_pi._pi_catalog():
-                if (listed_provider, listed_model) == (provider, model_id):
-                    return window
-            return 0
-
     def execute(run, phase, call):
         previous = getattr(_state, "current", None)
         _state.current = {"run": run, "phase": phase, "calls": 0}
@@ -79,7 +67,7 @@ def install() -> None:
             _record(current["run"], current["phase"], request, acc, attempt, started,
                     int((time.monotonic() - clock) * 1000), error)
 
-    agents.execute, agent_pi.run, agent_pi.context_window = execute, run_with_usage, context_window
+    agents.execute, agent_pi.run = execute, run_with_usage
     agents._usage_hooks_installed = True
 
 

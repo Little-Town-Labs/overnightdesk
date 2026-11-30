@@ -1,5 +1,5 @@
 {
-  "digest": "3bd1d244e0481347b851b1f708c83f08168d353c3f5d17a585a39bafd60927de",
+  "digest": "2d2115aa4f1b2dfd6b3a9f29fb21c7460a5b2a462eb817fc3abe93310eb0f27b",
   "files": {
     "adws/.gitignore": "03b0f470b77853a9ebbc9b590fece5075957c412ec4ceb0431782c078e7dac56",
     "adws/README.md": "5a572a8515a390ca4cb48105eb370a9baf60e26966d6d2f38bdf093f7b6117e7",
@@ -16,10 +16,10 @@
     "adws/adw_evidence_push.py": "a81383b15da142383fbbdccfa3e0009ad1112da3f248cea9ce92bfdddf790526",
     "adws/adw_modules/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "adws/adw_modules/agent_cc.py": "8e2dbc70258eda8f63612bdeb94522911fd632d000ea0e3cbff8f7ba35059d63",
-    "adws/adw_modules/agent_pi.py": "bbf254f016aefa7e61d08dbfe08fe7d87f1f0359b36299e84c35cf4193fea945",
+    "adws/adw_modules/agent_pi.py": "c6153dd5297de9b1a95cafa3f6b751e37b6d2de92a53fa443dae7f84768948a8",
     "adws/adw_modules/agents.py": "a69f25115afe1eabb3702005469d18882b9c27a5a7ea705d7be26be797525eea",
     "adws/adw_modules/boundary.py": "f93d7e2ec83e39d7af4ddb7304d1d8aa2b913aa64fede7d3265db9a136e7d672",
-    "adws/adw_modules/build_gates.py": "288bab0db44480b658baf59abe32280e4336217b20a88360ed87362dbd27e45b",
+    "adws/adw_modules/build_gates.py": "aefa0b0175aeff746fa84d8c5be2daf046a9e4f034fd6e03518bd3d9ffa8c631",
     "adws/adw_modules/build_plan.py": "62e0600d9ff87d879a53399b845c87d59a04b80fa9a16f52e1dc373b48207d76",
     "adws/adw_modules/changes.py": "2c0d79c551e812415cc82bec27d61f8ad0fd92b0bfb5b35549350c348318f4c8",
     "adws/adw_modules/checkpoint.py": "b7be955cba91e653be31aa302d050a6f277c62d3c48ba9fca70df80203a3cbea",
@@ -44,11 +44,11 @@
     "adws/adw_modules/route.py": "a572fffc81c041b1021c67b8fd73abc71be6ad9b45088e3a29790a5233651c17",
     "adws/adw_modules/runner.py": "b14af2d15d809747a678e2633af95b1b846d1bb010fc4646b8a9b5574b29e35f",
     "adws/adw_modules/session.py": "ebb764a4706c0ebd7f3d0ee5a780bb606e80553acbd4ed961f3e33a71ffaf117",
-    "adws/adw_modules/shared_guard.py": "a42ed1efbb273a551bb52579522a3d94c5f6dd254d6f617816ece3b0b2725f10",
+    "adws/adw_modules/shared_guard.py": "8beaf1d41953472525d6df75d14090677b60243734ca835498820e9bc3922abb",
     "adws/adw_modules/tracer.py": "f35a034f89d8d6c416fbe6ccc3ad59593e1b892736fce80429705d9b72f328e3",
     "adws/adw_modules/usage_capture.py": "2f1d0c4d43f128f8130c12972024a20a87120daec9eaf6a8210c189b72c0e6df",
     "adws/adw_modules/usage_db.py": "246865261cff6f6803bf22a043dbcdfef2e6f13546f46383b215dfba062fbe3b",
-    "adws/adw_modules/usage_hooks.py": "4ab69597dafaf7ae0d6105d3dc587fe2d729e229d6e084b64be3d4f32c1ac249",
+    "adws/adw_modules/usage_hooks.py": "92d7a95cdc1c12fd19d40fc475c726fd34608a9030eb3ce6245c7617eea3a4e3",
     "adws/adw_modules/utils.py": "042510862c882c6631db29800dced9b30b9c32444110e6ee4d3d32faf3b1369d",
     "adws/adw_modules/workflow_support.py": "d25b843974135796e275278bf78c0108cdcb34a62dfeb701b407e73ccfecc011",
     "adws/adw_modules/worktree.py": "c037061a3344f9c95a6360d3bdd0539b5c19350e43f79c06b16c8bf16597e541",
@@ -60,7 +60,7 @@
     "adws/adw_sssf_config/sssf.config.yaml": "be2c500ec45e196ca43a93e31f7d4544f0b3c350624dce8a3606c061263e347b"
   },
   "overlay": {
-    "commit": "85809d7b7ab30a0c209fb0d12fc6da2016a45c4b"
+    "commit": "321a0c5cccbb4a99894376ec9a893560d6afb3e4"
   },
   "stamp_version": 1,
   "upstream": {
