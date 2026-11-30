@@ -1,8 +1,8 @@
 {
-  "digest": "8c196bcaf9cd32a9ce7830f0dfb76305c95d498e4547a53b5b16bf2cc856bb56",
+  "digest": "3bd1d244e0481347b851b1f708c83f08168d353c3f5d17a585a39bafd60927de",
   "files": {
     "adws/.gitignore": "03b0f470b77853a9ebbc9b590fece5075957c412ec4ceb0431782c078e7dac56",
-    "adws/README.md": "5d56a6bf872911a32529b0da7dc7bd9bce5ef67dd0786d448842f60a87d93658",
+    "adws/README.md": "5a572a8515a390ca4cb48105eb370a9baf60e26966d6d2f38bdf093f7b6117e7",
     "adws/adw_data/prompt_engineering/analyzer/system.md": "e23a085ccc3bb0bb15156d1565e206fdbd288230b7036e154d6d46c5636098e0",
     "adws/adw_data/prompt_engineering/analyzer/user.md": "e7c05077d58b24d1f023c9fb01d26bfcafc13f84c05770e3b94806b9c8c6400c",
     "adws/adw_data/prompt_engineering/classifier/system.md": "2a6d51f5a57958b47381c31d82f5cca5b9c71eaacf08ffe8f552c9209711c217",
@@ -55,12 +55,12 @@
     "adws/adw_modules/worktree_state.py": "1e4ac1171d038db4dbc66b288ca3699322083c7eca6e6fcbd49a82383ff52fe3",
     "adws/adw_speckit_build.py": "7ffbec231143b1544970a53e5abc71c2f5f5e1f962e18552e65bfc17a227d050",
     "adws/adw_speckit_commit.py": "d6704e3db29dd2028d84ee341842c6e9a9b183af37d21ad447b2724f7ff98147",
-    "adws/adw_speckit_plan.py": "fb27a32c08ec36e2aabe558fac924150beb82c7cad471f73f6245210439e2053",
+    "adws/adw_speckit_plan.py": "5809cf56d49fe3040b6005bc3b065f160ea7f817da345db48ffeb1182af3f4b7",
     "adws/adw_speckit_review.py": "ef88c4179dfc9e802aa8e744affb7df5c7ec355b2ca9aedfe5b4104710cb18ca",
     "adws/adw_sssf_config/sssf.config.yaml": "be2c500ec45e196ca43a93e31f7d4544f0b3c350624dce8a3606c061263e347b"
   },
   "overlay": {
-    "commit": "486021c83179735133b86c5a50414101a5f34978"
+    "commit": "85809d7b7ab30a0c209fb0d12fc6da2016a45c4b"
   },
   "stamp_version": 1,
   "upstream": {

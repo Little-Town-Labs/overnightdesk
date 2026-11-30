@@ -42,10 +42,12 @@ Codex config remains unchanged.
 ## Authorized Issue61 guard refresh
 
 Owner authorized a new shared-guard repair/restamp/re-review wave. The factory is
-restamped from reviewed repair commit `486021c83179735133b86c5a50414101a5f34978`. Only the permission guard
+restamped from reviewed repair commit `85809d7b7ab30a0c209fb0d12fc6da2016a45c4b`. Only the permission guard
 payload and its pin changed; upstream, roles, core templates and product work remain
 unchanged. The existing local migration tests and external source comparison are
 rerun for this revision. Powerstation activation and Codex config remain unchanged.
 Optional registry follow-up #62 is not included.
 
 Owner-authorized CR correction: preserve exact Git filename bytes; all 14 shared guard regressions run against this stamped module. Config unchanged; activation remains on hold.
+
+Issue66: owner authorized graph preflight before planning and explicit same-session handoff. Restamped planner/README; guide now carries classification, verified graph input and one session ID. No provider/index creation, config or activation change.

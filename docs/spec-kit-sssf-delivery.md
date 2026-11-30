@@ -8,7 +8,7 @@ not a user-profile update. It does not activate a model, worker, provider or dat
 ## Reviewed source
 
 The factory is stamped from development-environment reviewed head
-`486021c83179735133b86c5a50414101a5f34978`, which includes the reviewed Issue #61 permission repair on top of merged
+`85809d7b7ab30a0c209fb0d12fc6da2016a45c4b`, which includes the reviewed Issue #61 permission repair on top of merged
 [`f7805b3753a3c8e5a7b5fa7e5b1ecbea1a020fdd`](https://github.com/Little-Town-Labs/development-environment/tree/f7805b3753a3c8e5a7b5fa7e5b1ecbea1a020fdd),
 using upstream disler/super-simple-software-factory commit
 `de31374882e7a4e3e5b7bb9bd09e69dc2f779356`. The exact source, file hashes and modes
@@ -34,12 +34,29 @@ The stamped `adws/README.md` documents factory commands. After accepting scope a
 confirming the pinned provider/runtime prerequisites, run from this repository root:
 
 ```bash
-uv run adws/adw_speckit_plan.py "<approved request>"
-uv run adws/adw_speckit_build.py --feature-dir specs/<feature> --wave 1
-uv run adws/adw_speckit_review.py --feature-dir specs/<feature>
+# Choose one unique session ID and retain it for this delivery:
+ADW_ID="$(python3 -c 'import uuid; print(uuid.uuid4().hex[:8])')"
+CLASSIFICATION="<context/scale/risk>"
+GRAPH_PROJECT="<canonical indexed project>"
+GRAPH_EVIDENCE="<reviewed JSON evidence file>"
+uv run adws/adw_speckit_plan.py "<approved request>" --adw-id "$ADW_ID" --classification "$CLASSIFICATION" --graph-project "$GRAPH_PROJECT" --graph-evidence "$GRAPH_EVIDENCE"
+# Use the workflow matching the lead-confirmed route:
+uv run adws/adw_speckit_build.py --adw-id "$ADW_ID" --feature-dir specs/<feature> --wave 1
+uv run adws/adw_speckit_review.py --adw-id "$ADW_ID" --feature-dir specs/<feature>
 # Only after explicit approval of the exact reviewed digest:
-uv run adws/adw_speckit_commit.py --adw-id <id> --feature-dir specs/<feature> --wave 1 --approve --digest <digest>
+uv run adws/adw_speckit_commit.py --adw-id "$ADW_ID" --feature-dir specs/<feature> --wave 1 --approve --digest <digest>
 ```
+
+Set the actual classification before planning, for example `brownfield/feature/routine`.
+For brownfield feature/system work, verify the canonical graph and its architecture/path
+conclusions with targeted source reads first. The evidence file is a JSON list of
+`{"kind":"path","value":"<existing relevant repo-relative path>"}` and/or
+`{"kind":"symbol","value":"<qualified symbol in the graph>"}` items. A missing,
+unready or unverifiable required graph stops before planning. Explicit valid greenfield
+or micro classifications retain their graph exemption and may omit the two graph flags.
+Keep the same session ID: build/review read `classifier/envelope.json` from that session;
+`delivery.md` is the lead's acceptance record and does not supply that JSON as a fallback.
+Choose build for a confirmed mutable route, or review for lead-owned sensitive work.
 
 These are operator instructions, not actions run by migration checks. Inspect each
 workflow's help and feature-specific inputs before execution. The planner proposes
