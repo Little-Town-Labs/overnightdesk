@@ -11,7 +11,7 @@ existing work and leaving the user's Codex config unchanged.
   workflow registrations and current executable Ringer prerequisites. Historical
   adoption records and prior product evidence remain preserved and clearly labeled.
 - FR-003 Stamp a project-owned SSSF factory from development-environment reviewed head
-  85809d7b7ab30a0c209fb0d12fc6da2016a45c4b (Issue #61 permission repair based on merged f7805b3), upstream
+  321a0c5cccbb4a99894376ec9a893560d6afb3e4 (Issue #61 permission repair based on merged f7805b3), upstream
   de31374882e7a4e3e5b7bb9bd09e69dc2f779356. Keep neutral classification and independent
   review, exact task scope/checks, one remediation/delta, protected approval and sensitive
   lead-only mutation. No workers, models or live fixtures are launched by migration.
