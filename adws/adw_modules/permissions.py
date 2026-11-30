@@ -31,7 +31,10 @@ Two keys drive it, both in sssf.config.yaml:
 
 from __future__ import annotations
 
+import hashlib
+import os
 import re
+import stat
 import subprocess
 from pathlib import Path
 
@@ -43,28 +46,75 @@ class PermissionBreach(RuntimeError):
 
 
 def _git(args: list[str], cwd) -> str:
-    result = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
-    return result.stdout if result.returncode == 0 else ""
+    result = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True,
+                            encoding="utf-8", errors="surrogateescape")
+    if result.returncode != 0:
+        raise PermissionBreach("Cannot fingerprint repository changes: Git command failed")
+    return result.stdout
+
+
+def _leaf_fingerprint(path: Path) -> str:
+    """Hash object type, permissions and bytes without reading a symlink target."""
+    try:
+        info = path.lstat()
+    except (FileNotFoundError, NotADirectoryError):
+        return "missing"
+    mode = stat.S_IMODE(info.st_mode)
+    if stat.S_ISLNK(info.st_mode):
+        return f"symlink:{mode:o}:" + hashlib.sha256(os.fsencode(os.readlink(path))).hexdigest()
+    if not stat.S_ISREG(info.st_mode):
+        return f"special:{info.st_mode:o}"
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    try:
+        descriptor = os.open(path, flags)
+        with os.fdopen(descriptor, "rb") as stream:
+            opened = os.fstat(stream.fileno())
+            if not stat.S_ISREG(opened.st_mode) or (opened.st_dev, opened.st_ino) != (info.st_dev, info.st_ino):
+                raise PermissionBreach("File changed while fingerprinting: " + str(path))
+            digest = hashlib.sha256()
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+            after = os.fstat(stream.fileno())
+            if (opened.st_mode, opened.st_size, opened.st_mtime_ns, opened.st_ctime_ns) != (
+                    after.st_mode, after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+                raise PermissionBreach("File changed while fingerprinting: " + str(path))
+    except OSError as error:
+        raise PermissionBreach("Cannot fingerprint file: " + str(path)) from error
+    return f"file:{stat.S_IMODE(opened.st_mode):o}:" + digest.hexdigest()
+
+
+def _blocked_parent(root: Path, relative: str) -> str | None:
+    parts = Path(relative).parts
+    if Path(relative).is_absolute() or ".." in parts:
+        raise PermissionBreach("Unsafe repository path in change snapshot")
+    current = root
+    for part in parts[:-1]:
+        current /= part
+        try:
+            mode = current.lstat().st_mode
+        except (FileNotFoundError, NotADirectoryError):
+            return "missing-parent"
+        if not stat.S_ISDIR(mode):
+            return "blocked-parent:" + str(current.relative_to(root)) + ":" + _leaf_fingerprint(current)
+    return None
 
 
 def snapshot(run) -> dict[str, str]:
-    """Fingerprint every path the working tree currently differs on.
+    """Fingerprint the Git change-set by membership, type, mode and actual bytes.
 
-    Tracked files carry their numstat counts, so an edit to an already-dirty
-    file still registers as a change. Untracked files are listed by name.
-    Gitignored paths never appear, which is why the session runtime under
-    `data_dir` — where handoff files legitimately land — needs no special case.
+    NUL-delimited paths preserve unusual filenames; rename expansion includes both
+    sides. Already-dirty and untracked content rewrites are observable. Ignored paths
+    remain outside this guard's existing contract; it is not an OS sandbox.
     """
+    root = Path(run.repo_root).resolve()
+    tracked = _git(["diff", "HEAD", "--name-only", "--no-renames", "-z", "--"], root)
+    untracked = _git(["ls-files", "--others", "--exclude-standard", "-z"], root)
     fingerprints: dict[str, str] = {}
-    for line in _git(["diff", "HEAD", "--numstat"], run.repo_root).splitlines():
-        fields = line.split("\t")
-        if len(fields) >= 3:
-            path = fields[-1].strip()
-            fingerprints[path] = f"{fields[0]},{fields[1]}"
-    for path in _git(["ls-files", "--others", "--exclude-standard"],
-                     run.repo_root).splitlines():
-        if path.strip():
-            fingerprints[path.strip()] = "untracked"
+    for membership, names in (("tracked", tracked), ("untracked", untracked)):
+        for relative in names.split("\0"):
+            if relative:
+                value = _blocked_parent(root, relative) or _leaf_fingerprint(root / relative)
+                fingerprints[relative] = membership + ":" + value
     return fingerprints
 
 
@@ -149,7 +199,10 @@ def _roll_back(run, path: str, before: dict[str, str], after: dict[str, str]) ->
         # to reconstruct — say so loudly rather than pretend it was handled.
         return "REVERTED-BY-AGENT (uncommitted work lost, cannot restore)" \
             if path not in after else "left as-is (was already modified)"
-    if after.get(path) == "untracked":
+    blocked = _blocked_parent(Path(run.repo_root).resolve(), path)
+    if blocked and blocked != "missing-parent":
+        return "left as-is (parent changed type)"
+    if after.get(path, "").startswith("untracked:"):
         try:
             (Path(run.repo_root) / path).unlink()
             return "deleted"

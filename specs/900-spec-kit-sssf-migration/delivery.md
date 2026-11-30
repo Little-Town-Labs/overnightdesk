@@ -38,3 +38,12 @@ owner instruction now authorizes publication. No merge or live activation is aut
 Powerstation activation remains held until all six migration PRs are merged,
 followed by refreshed preconditions and the separately required activation approval.
 Codex config remains unchanged.
+
+## Authorized Issue61 guard refresh
+
+Owner authorized a new shared-guard repair/restamp/re-review wave. The factory is
+restamped from reviewed repair commit `c3e4b71597d139491bac8e4b2dce0a307bf22198`. Only the permission guard
+payload and its pin changed; upstream, roles, core templates and product work remain
+unchanged. The existing local migration tests and external source comparison are
+rerun for this revision. Powerstation activation and Codex config remain unchanged.
+Optional registry follow-up #62 is not included.

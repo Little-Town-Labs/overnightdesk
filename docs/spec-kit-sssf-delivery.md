@@ -8,7 +8,7 @@ not a user-profile update. It does not activate a model, worker, provider or dat
 ## Reviewed source
 
 The factory is stamped from development-environment reviewed head
-`f5e2e8657477cfadf412b2f31c7728b8c02d4dab`, whose tree is identical to merged
+`c3e4b71597d139491bac8e4b2dce0a307bf22198`, which includes the reviewed Issue #61 permission repair on top of merged
 [`f7805b3753a3c8e5a7b5fa7e5b1ecbea1a020fdd`](https://github.com/Little-Town-Labs/development-environment/tree/f7805b3753a3c8e5a7b5fa7e5b1ecbea1a020fdd),
 using upstream disler/super-simple-software-factory commit
 `de31374882e7a4e3e5b7bb9bd09e69dc2f779356`. The exact source, file hashes and modes

@@ -1,5 +1,5 @@
 {
-  "digest": "9e842047efbf92c42d164b0262d798e59fd60b4a635267acb0a87c5bedfa0901",
+  "digest": "48ba3bf93a4d8d8f472cd2fed139f79ff67a564bcd0dc8b4b6d35df155bc8bad",
   "files": {
     "adws/.gitignore": "03b0f470b77853a9ebbc9b590fece5075957c412ec4ceb0431782c078e7dac56",
     "adws/README.md": "5d56a6bf872911a32529b0da7dc7bd9bce5ef67dd0786d448842f60a87d93658",
@@ -32,7 +32,7 @@
     "adws/adw_modules/git_helper.py": "ea3e5fa959c37bc258e4ded8f3bae53ca7a13ed2a64355202bf6765924c062d7",
     "adws/adw_modules/graph.py": "16852edb81441de2b368fd94766b62e4f78d94918db3c3351bdd55df49f9fc9b",
     "adws/adw_modules/guards.py": "d099217fbc7dcc0852b85ca4fe602bab6d0425882454d583e6c39715e1a02ebc",
-    "adws/adw_modules/permissions.py": "4318399648198cbd22559c4ab9cf95afd8feb4c0f71e9b1c4c0c88e31810934c",
+    "adws/adw_modules/permissions.py": "70724ecba3338f85e492e12710a868a1aac08a297e347776843d0b020e908069",
     "adws/adw_modules/pin_check.py": "6d575387a121505282780e0c8e843e628b11bd38e19a22b3925b2f26dfcaab7e",
     "adws/adw_modules/planner_checks.py": "78b2b7c181ef9267b06d5baeb4ed486703642fb44cfa50352b1f3ad7c94d6d60",
     "adws/adw_modules/planner_gates.py": "0e90e46e0b1643638a7696866dbdba23f118fa8e2f0df52ba4b5a8032cfb69c2",
@@ -60,7 +60,7 @@
     "adws/adw_sssf_config/sssf.config.yaml": "be2c500ec45e196ca43a93e31f7d4544f0b3c350624dce8a3606c061263e347b"
   },
   "overlay": {
-    "commit": "f5e2e8657477cfadf412b2f31c7728b8c02d4dab"
+    "commit": "c3e4b71597d139491bac8e4b2dce0a307bf22198"
   },
   "stamp_version": 1,
   "upstream": {
